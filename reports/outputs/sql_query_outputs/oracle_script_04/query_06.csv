@@ -1,0 +1,5 @@
+risk_level,total_tx,actual_fraud,flagged_tx,fraud_rate_within_band_pct,avg_amount,recommended_action
+Low,24087,17,0,0.071,85.62,Auto-approve and log for baseline monitoring
+Medium,3677,21,519,0.571,42.22,Passive step-up verification or batch review
+High,699,10,699,1.431,351.43,Trigger analyst queue alert and cardholder SMS check
+Critical,8,1,8,12.5,861.35,Immediate hold pending fraud operations verification

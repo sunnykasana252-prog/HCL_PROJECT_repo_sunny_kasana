@@ -1,0 +1,5 @@
+risk_level,transactions,actual_fraud,flagged,fraud_rate_pct
+Low,24087,17,0,0.071
+Medium,3677,21,519,0.571
+High,699,10,699,1.431
+Critical,8,1,8,12.5

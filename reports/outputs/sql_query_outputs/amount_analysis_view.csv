@@ -1,0 +1,6 @@
+amount_tier,total_transactions,actual_fraud_count,flagged_count,fraud_rate_pct,total_amount,avg_amount,avg_risk_score
+Micro (<$10),9699,25,678,0.258,35856.68,3.7,8.99
+Small ($10-$49.99),9306,3,255,0.032,234262.8,25.17,5.13
+Medium ($50-$199.99),6521,11,115,0.169,662075.0,101.53,3.46
+Elevated ($200-$499.99),2006,10,63,0.499,608217.16,303.2,7.07
+High ($500+),939,0,115,0.0,929693.86,990.09,25.68

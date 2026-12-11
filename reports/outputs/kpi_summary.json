@@ -1,0 +1,41 @@
+{
+  "total_transactions": 28471,
+  "labelled_fraud": 49,
+  "legitimate": 28422,
+  "fraud_rate_pct": 0.1721,
+  "flagged_transactions": 1226,
+  "flagged_rate_pct": 4.31,
+  "TP": 31,
+  "FP": 1195,
+  "FN": 18,
+  "TN": 27227,
+  "precision_pct": 2.53,
+  "recall_pct": 63.27,
+  "f1_pct": 4.86,
+  "specificity_pct": 95.8,
+  "accuracy_pct": 95.74,
+  "false_positive_rate_pct": 4.2045,
+  "precision_lift_vs_base_rate_x": 14.7,
+  "naive_all_legitimate_accuracy_pct": 99.83,
+  "total_amount": 2470105.5,
+  "fraud_amount": 4735.76,
+  "fraud_amount_caught": 3266.56,
+  "flag_threshold_score": 40.0,
+  "high_amount_threshold": 363.77,
+  "weights": {
+    "high_amount": 20,
+    "velocity": 25,
+    "midnight": 15,
+    "duplicate": 20,
+    "outlier": 40
+  },
+  "risk_thresholds": {
+    "medium": 25,
+    "high": 45,
+    "critical": 75
+  },
+  "high_risk": 699,
+  "critical_risk": 8,
+  "near_duplicate_suspects": 782,
+  "outlier_rule_triggers": 623
+}

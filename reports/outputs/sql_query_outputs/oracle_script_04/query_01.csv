@@ -1,0 +1,2 @@
+total_transactions,actual_fraud_count,legitimate_count,fraud_percentage,flagged_count,flagged_percentage,total_amount,avg_amount,max_amount
+28471,49,28422,0.1721,1226,4.3061,2470105.5,86.76,8360.0

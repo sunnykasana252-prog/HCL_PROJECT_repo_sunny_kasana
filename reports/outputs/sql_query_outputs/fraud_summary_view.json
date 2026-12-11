@@ -1,0 +1,18 @@
+{
+  "total_transactions": 28471,
+  "fraud_transactions": 49,
+  "legitimate_transactions": 28422,
+  "flagged_transactions": 1226,
+  "high_risk_transactions": 707,
+  "fraud_rate_pct": 0.1721,
+  "tp": 31,
+  "tn": 27227,
+  "fp": 1195,
+  "fn": 18,
+  "precision_pct": 2.53,
+  "recall_pct": 63.27,
+  "f1_score_pct": 4.86,
+  "total_amount": 2470105.5,
+  "avg_amount": 86.76,
+  "max_amount": 8360.0
+}

@@ -1,0 +1,11 @@
+Run started 2026-12-09T10:32:15 | Python 3.12.3 | Linux
+Pipeline OK in 1.6s: raw=28481 clean=28471 status=WARNING
+Independent metric recomputation matches evaluation module (TP/FP/FN/TN, precision, recall, F1)
+SQL view reconciliation: rules matched = 5/5; SQL summary total=28471 vs Python 28471
+Generated reports in reports/outputs and charts in reports/charts; total runtime 3.9s
+{
+  "midnight_boundary": {
+    "boundary_rows": 159,
+    "boundary_fraud": 0
+  }
+}

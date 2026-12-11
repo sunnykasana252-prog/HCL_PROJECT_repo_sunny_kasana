@@ -1,0 +1,6 @@
+amount_tier,tx_count,actual_fraud,flagged_tx,fraud_rate_pct,avg_risk_score
+High ($500+),939,0,115,0.0,25.68
+Micro (< $10),9699,25,678,0.258,8.99
+Elevated ($200 - $499.99),2006,10,63,0.499,7.07
+Small ($10 - $49.99),9306,3,255,0.032,5.13
+Medium ($50 - $199.99),6521,11,115,0.169,3.46

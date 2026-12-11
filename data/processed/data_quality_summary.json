@@ -1,0 +1,94 @@
+{
+  "batch_id": "batch-98ee03b1b9",
+  "dataset_name": "creditcard_demo.csv",
+  "status": "WARNING",
+  "rows_before_cleaning": 28481,
+  "rows_after_cleaning": 28471,
+  "duplicate_rows": 10,
+  "missing_values": 0,
+  "invalid_numeric_values": 0,
+  "invalid_timestamps": 0,
+  "invalid_amounts": 0,
+  "invalid_labels": 0,
+  "zero_amount_rows": 181,
+  "outlier_count": 3260,
+  "fraud_rows": 49,
+  "legitimate_rows": 28422,
+  "fraud_percentage": 0.1721,
+  "column_count": 31,
+  "time_range_seconds": "0.0s - 172,768.0s (48.0 hrs)",
+  "avg_amount": 86.76,
+  "max_amount": 8360.0,
+  "checks": [
+    {
+      "check": "Total Raw Rows",
+      "result": 28481,
+      "detail": "Input CSV record count prior to cleaning"
+    },
+    {
+      "check": "Exact Duplicate Rows",
+      "result": 10,
+      "detail": "100% identical rows removed during deduplication"
+    },
+    {
+      "check": "Missing Values",
+      "result": 0,
+      "detail": "Null/empty cells detected in raw input"
+    },
+    {
+      "check": "Invalid Numeric Values",
+      "result": 0,
+      "detail": "Non-numeric or +/-Inf values coerced"
+    },
+    {
+      "check": "Invalid Timestamps",
+      "result": 0,
+      "detail": "Missing or negative Time values removed"
+    },
+    {
+      "check": "Invalid Amounts",
+      "result": 0,
+      "detail": "Negative or non-numeric transaction amounts removed"
+    },
+    {
+      "check": "Invalid Labels",
+      "result": 0,
+      "detail": "Rows with Class outside {0, 1} removed"
+    },
+    {
+      "check": "Zero-Amount Rows ($0.00)",
+      "result": 181,
+      "detail": "Card verification events retained"
+    },
+    {
+      "check": "Amount IQR Outliers",
+      "result": 3260,
+      "detail": "Retained tail anomalies flagged during audit"
+    },
+    {
+      "check": "Clean Rows",
+      "result": 28471,
+      "detail": "Validated rows passed to feature engineering"
+    },
+    {
+      "check": "Fraud Rows (Class = 1)",
+      "result": 49,
+      "detail": "0.1721% of cleaned dataset"
+    },
+    {
+      "check": "Legitimate Rows (Class = 0)",
+      "result": 28422,
+      "detail": "99.8279% of cleaned dataset"
+    }
+  ],
+  "cleaning_operations": [
+    "Validated all fraud labels against allowed binary classes {0, 1} (0 invalid).",
+    "Validated all transaction timestamps (0 invalid).",
+    "Retained 181 zero-amount ($0.00) transaction(s) as valid card-verification events.",
+    "Removed 10 exact duplicate row(s) while preserving near-duplicate sequences for Rule 4.",
+    "Audited 3,260 Amount IQR outlier(s) (fence > $182.45); retained in cleaned data for fraud-rule scoring."
+  ],
+  "warnings": [
+    "Anomalies were detected and cleaned during ingestion; review the cleaning audit log."
+  ]
+}

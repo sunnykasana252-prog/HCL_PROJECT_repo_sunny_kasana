@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: fraud-analysis-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_BACKEND=sqlite
+      - SQLITE_DB_PATH=data/processed/fraud_analytics.db
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data
+      - ./powerbi:/app/powerbi
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

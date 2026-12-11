@@ -1,0 +1,21 @@
+transaction_id,tx_timestamp_iso,tx_hour,amount,risk_score,risk_level,fraud_flag,fraud_label,triggered_rules_text,risk_rank,risk_dense_rank
+14646,2023-09-02T00:22:50,0,5.0,100.0,Critical,1,0,"Velocity Anomaly, Midnight / Unusual Time, Duplicate / Suspicious, Statistical Outlier",1,1
+1736,2023-09-01T07:58:46,7,99.99,85.0,Critical,1,1,"Velocity Anomaly, Duplicate / Suspicious, Statistical Outlier",2,2
+15642,2023-09-02T05:59:43,5,3400.0,75.0,Critical,1,0,"High Value Transaction, Midnight / Unusual Time, Statistical Outlier",3,3
+738,2023-09-01T02:55:29,2,760.66,75.0,Critical,1,0,"High Value Transaction, Midnight / Unusual Time, Statistical Outlier",4,4
+15377,2023-09-02T03:50:45,3,500.0,75.0,Critical,1,0,"High Value Transaction, Midnight / Unusual Time, Statistical Outlier",5,5
+15154,2023-09-02T02:33:47,2,0.01,75.0,Critical,1,0,"Midnight / Unusual Time, Duplicate / Suspicious, Statistical Outlier",6,6
+148,2023-09-01T00:16:30,0,1736.0,75.0,Critical,1,0,"High Value Transaction, Midnight / Unusual Time, Statistical Outlier",7,7
+987,2023-09-01T04:28:27,4,389.11,75.0,Critical,1,0,"High Value Transaction, Midnight / Unusual Time, Statistical Outlier",8,8
+19292,2023-09-02T12:09:15,12,2.0,65.0,High,1,0,"Velocity Anomaly, Statistical Outlier",9,9
+13489,2023-09-01T22:35:00,22,0.89,65.0,High,1,0,"Velocity Anomaly, Statistical Outlier",10,10
+11322,2023-09-01T20:17:12,20,6.99,65.0,High,1,0,"Velocity Anomaly, Statistical Outlier",11,11
+25409,2023-09-02T19:30:45,19,8.85,65.0,High,1,0,"Velocity Anomaly, Statistical Outlier",12,12
+26139,2023-09-02T20:29:26,20,44.99,65.0,High,1,0,"Velocity Anomaly, Statistical Outlier",13,13
+26326,2023-09-02T20:43:05,20,13.48,65.0,High,1,0,"Velocity Anomaly, Statistical Outlier",14,14
+28236,2023-09-02T23:27:50,23,8.94,65.0,High,1,0,"Velocity Anomaly, Statistical Outlier",15,15
+14100,2023-09-01T23:24:01,23,9.03,65.0,High,1,0,"Velocity Anomaly, Statistical Outlier",16,16
+13522,2023-09-01T22:37:16,22,9.99,65.0,High,1,0,"Velocity Anomaly, Statistical Outlier",17,17
+26145,2023-09-02T20:29:33,20,20.84,65.0,High,1,0,"Velocity Anomaly, Statistical Outlier",18,18
+18366,2023-09-02T10:59:01,10,6.16,65.0,High,1,0,"Velocity Anomaly, Statistical Outlier",19,19
+26325,2023-09-02T20:43:04,20,1.79,65.0,High,1,0,"Velocity Anomaly, Statistical Outlier",20,20

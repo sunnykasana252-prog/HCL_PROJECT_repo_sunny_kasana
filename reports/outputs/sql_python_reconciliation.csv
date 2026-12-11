@@ -1,0 +1,6 @@
+rule,python_triggers,sql_triggers,match
+High Value Transaction,1424,1424,True
+Velocity Anomaly,3644,3644,True
+Midnight / Unusual Time,2374,2374,True
+Duplicate / Suspicious,782,782,True
+Statistical Outlier,623,623,True

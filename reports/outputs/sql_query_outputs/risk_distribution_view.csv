@@ -1,0 +1,5 @@
+risk_profile_id,risk_level,min_score,max_score,recommended_action,total_transactions,actual_fraud_count,flagged_count,total_amount,avg_amount,fraud_rate_pct
+1,Low,0.0,24.99,Auto-approve and log for baseline monitoring,24087,17,0,2062338.75,85.62,0.071
+2,Medium,25.0,44.99,Passive step-up verification or batch review,3677,21,519,155227.19,42.22,0.571
+3,High,45.0,74.99,Trigger analyst queue alert and cardholder SMS check,699,10,699,245648.79,351.43,1.431
+4,Critical,75.0,200.0,Immediate hold pending fraud operations verification,8,1,8,6890.77,861.35,12.5

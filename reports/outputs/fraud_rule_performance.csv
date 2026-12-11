@@ -1,0 +1,6 @@
+rule,weight,triggers,true_positives,false_positives,precision_pct,recall_pct
+High Value Transaction,20,1424,3,1421,0.21,6.12
+Velocity Anomaly,25,3644,2,3642,0.05,4.08
+Midnight / Unusual Time,15,2374,12,2362,0.51,24.49
+Duplicate / Suspicious,20,782,5,777,0.64,10.2
+Statistical Outlier,40,623,31,592,4.98,63.27

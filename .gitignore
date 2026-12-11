@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+*.env.local
+data/raw/creditcard.csv
+data/raw/creditcard_full.csv
+data/processed/*.db
+data/processed/*.sqlite
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
