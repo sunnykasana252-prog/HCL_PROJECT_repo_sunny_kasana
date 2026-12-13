@@ -173,7 +173,7 @@ jupyter notebook notebooks/fraud_analysis.ipynb
 - [x] ER diagram (`schema/er_diagram.png` & `er_diagram.md`)
 - [x] Final Word report with 35 numbered main sections plus appendices, KPI definitions, data-quality report, insights summary, and testing report
 - [x] 22 passing Pytest tests in the current validation run
-- [x] Demo video narration and scene plan prepared ([docs/DEMO_VIDEO_SCENE_PLAN.md](docs/DEMO_VIDEO_SCENE_PLAN.md))
+- [x] Demo video narration and scene plan prepared ([docs/DEMO_VIDEO_SCENE_PLAN.md](https://drive.google.com/file/d/1KgRYnyk0TOrAWH1tD3joJygjBHBYw03r/view))
 - [ ] Final edited demonstration video
 
 
