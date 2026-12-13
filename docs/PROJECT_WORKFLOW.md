@@ -25,45 +25,24 @@
         |-- FastAPI REST API + Swagger UI (/docs)
         |-- Jupyter Notebook EDA (notebooks/fraud_analysis.ipynb)
         |-- Oracle 19c+ SQL Scripts (database/01..06_*.sql)
-        |-- Power BI 6-Page Dashboard (powerbi/README_POWERBI.md)
+        |-- Power BI CSV + DAX + 6-page specification (PBIX not created yet)
 ```
 
 ---
 
-## 2. GitHub Upload Instructions
+## 2. Repository Status
+
+The project is already hosted in the public repository linked from the root README. Final changes for this review will be committed and pushed after validation. Use the repository root as the working directory.
 
 ```bash
-# 1. Check status (ensure .env and large raw files are excluded by .gitignore)
-git status
-
-# 2. Stage all project files
-git add .
-
-# 3. Commit with a clear message
-git commit -m "Complete Project 7: Credit Card Transaction and Fraud Pattern Analysis System"
-
-# 4. Push to GitHub main branch
-git push -u origin main
+git status --short --branch
 ```
 
 ---
 
-## 3. Demo Video Script (3–5 Minutes)
+## 3. Demo Video Script and Capture Plan
 
-1. **0:00–0:45 — Problem & Dataset Overview:**
-   - Introduce Project 7 (*Credit Card Transaction & Fraud Pattern Analysis System*).
-   - Show the severe class imbalance on the ULB dataset (0.1721% fraud) and explain why accuracy alone is misleading, making Precision, Recall, and F1 essential.
-2. **0:45–1:45 — Data Preparation, Cleaning & Quality Audit:**
-   - Show `prepare_dataset.py` and run `python notebooks/fraud_analysis_pipeline.py`.
-   - Highlight `data/processed/data_quality_report.csv` and `data_quality_summary.json` (28,481 raw rows -> 28,471 clean rows after removing 10 exact duplicates).
-3. **1:45–2:45 — 5-Rule Fraud Engine & SQL Star Schema:**
-   - Walk through `config/dataset_config.json`, `fraud_rules.py`, and `schema/er_diagram.png`.
-   - Show `database/04_analysis_queries.sql` (rolling 300s `COUNT OVER` window function, `LAG`, `RANK`, `DENSE_RANK`) and `database/05_views.sql`.
-4. **2:45–3:45 — FastAPI Swagger UI & Automated Tests:**
-   - Start Uvicorn (`uvicorn app.main:app --reload --port 8000`) and demonstrate `/docs` (`/api/metrics`, `/api/analysis`, `/api/transactions`, `/api/upload`).
-   - Run `python -m pytest -v` from `backend/` showing all unit, API, and SQL checks passing.
-5. **3:45–4:30 — Power BI Dashboard Walkthrough:**
-   - Open `powerbi/powerbi_export.csv` / `.pbix` dashboard and showcase the 6 pages (Executive Overview, Fraud Analysis, Risk Analysis, Rule Performance, Time Analysis, Transaction Details) and interactive slicers.
+The current 6–8 minute factual narration, scene timing, actual screen-capture plan, and recording instructions are in [DEMO_VIDEO_SCENE_PLAN.md](DEMO_VIDEO_SCENE_PLAN.md). The final video is not yet recorded. Do not demonstrate a Power BI PBIX or Oracle session until those deliverables have actually been created and verified.
 
 ---
 
@@ -71,9 +50,9 @@ git push -u origin main
 
 - [ ] Terminal output of `python prepare_dataset.py`
 - [ ] Terminal output of `python notebooks/fraud_analysis_pipeline.py`
-- [ ] Terminal output of `python -m pytest -v` (all tests passing)
+- [ ] Terminal output of `python -m pytest backend tests -v` (all tests passing)
 - [ ] Executed `notebooks/fraud_analysis.ipynb` plots (Class Imbalance, Hourly Trend, Confusion Matrix, Rule Precision)
 - [ ] FastAPI Swagger UI (`http://localhost:8000/docs`) and sample JSON from `/api/metrics` & `/api/analysis`
 - [ ] ER Diagram (`schema/er_diagram.png`)
-- [ ] Oracle SQL Developer / SQLite execution screenshots for `04_analysis_queries.sql` and `05_views.sql`
-- [ ] Power BI Desktop Pages 1–6 (with slicers active)
+- [ ] Genuine Oracle execution screenshots (Oracle has not been run here; SQLite output is documented separately)
+- [ ] Power BI Desktop pages 1–6 only after the real PBIX is built and verified

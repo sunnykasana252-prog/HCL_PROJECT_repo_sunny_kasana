@@ -68,6 +68,19 @@ def test_health_and_core_endpoints() -> None:
         assert dq_res.json()["rows_after_cleaning"] > 0
 
 
+def test_swagger_unknown_transaction_and_invalid_pagination() -> None:
+    with TestClient(app) as client:
+        assert client.get("/docs").status_code == 200
+        assert client.get("/openapi.json").status_code == 200
+
+        unknown = client.get("/api/transactions/999999999")
+        assert unknown.status_code == 404
+        assert "was not found" in unknown.json()["detail"]
+
+        invalid_pagination = client.get("/api/transactions?page=0&page_size=9999")
+        assert invalid_pagination.status_code == 422
+
+
 def test_csv_upload_and_invalid_upload_handling() -> None:
     with TestClient(app) as client:
         bad_res = client.post(

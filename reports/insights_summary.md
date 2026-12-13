@@ -8,7 +8,7 @@
 
 1. **Severe Class Imbalance & Lift:**
    - Only **49 of 28,471** cleaned transactions (`0.1721%`) are labelled fraud (`Class = 1`).
-   - At a composite risk threshold of `40`, the 5-rule engine flagged **1,226** transactions (`4.31%`), capturing **31 True Positives** (`63.27%` Recall) with **1,195 False Positives** and **18 False Negatives** (`2.53%` Precision, `4.87%` F1-score, `95.80%` Specificity).
+   - At a composite risk threshold of `40`, the 5-rule engine flagged **1,226** transactions (`4.31%`), capturing **31 True Positives** (`63.27%` Recall) with **1,195 False Positives** and **18 False Negatives** (`2.53%` Precision, `4.86%` F1-score, `95.80%` Specificity).
    - Although `2.53%` precision reflects high false-positive volume in heavily imbalanced rule-based screening, it represents a **14.7x precision lift** over the `0.1721%` base fraud rate.
 
 2. **Individual Fraud Rule Effectiveness (`VW_RULE_PERFORMANCE`):**

@@ -29,7 +29,7 @@ All metrics below are computed dynamically from cleaned transaction records (`FA
 | **True Negatives (TN)** | $\sum \mathbb{I}(\hat{y}=0 \land y=0)$ | `27,227` | Legitimate transactions correctly cleared. |
 | **Precision (%)** | $\frac{\text{TP}}{\text{TP} + \text{FP}} \times 100$ | `2.53%` | Share of flagged alerts that are true fraud (~14.7x lift over `0.1721%` base rate). |
 | **Recall / Fraud Detection Rate (%)** | $\frac{\text{TP}}{\text{TP} + \text{FN}} \times 100$ | `63.27%` | Share of all actual fraud successfully captured. |
-| **F1-Score (%)** | $2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}$ | `4.87%` | Harmonic balance between Precision and Recall. |
+| **F1-Score (%)** | $2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}$ | `4.86%` | Harmonic balance between Precision and Recall. |
 | **Specificity (%)** | $\frac{\text{TN}}{\text{TN} + \text{FP}} \times 100$ | `95.80%` | Share of legitimate transactions not falsely flagged. |
 | **False Positive Rate (%)** | $\frac{\text{FP}}{\text{FP} + \text{TN}} \times 100$ | `4.2045%` | Rate of legitimate transactions generating alerts. |
 | **Accuracy (%)** | $\frac{\text{TP} + \text{TN}}{\text{Total}} \times 100$ | `95.74%` | Overall classification correctness (secondary metric due to class imbalance). |

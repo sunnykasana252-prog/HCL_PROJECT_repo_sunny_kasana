@@ -2,6 +2,8 @@
 
 > **Note on `.pbix` Creation:** Power BI Desktop is a Windows GUI application whose binary `.pbix` format cannot be reliably authored headlessly without Power BI Desktop itself. Rather than shipping an empty or fake `.pbix` file, this directory provides the complete, ready-to-load `powerbi_export.csv` dataset, every DAX measure in [DAX_Measures.md](DAX_Measures.md), and exact step-by-step instructions to build and save the 6-page `.pbix` dashboard in Power BI Desktop.
 
+For the current delivery status, data model, refresh steps, and remaining acceptance work, see [POWER_BI_DOCUMENTATION.md](POWER_BI_DOCUMENTATION.md). The authoritative dataset is `powerbi_export.csv` in this directory; `datasets/powerbi_export.csv` is a generated copy synchronized by `python tools/generate_outputs.py`.
+
 ---
 
 ## 1. Data Source & Export Columns

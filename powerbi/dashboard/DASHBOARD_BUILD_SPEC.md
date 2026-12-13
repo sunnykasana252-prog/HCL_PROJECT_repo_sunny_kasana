@@ -2,7 +2,7 @@
 
 > **STATUS: THE .PBIX FILE HAS NOT BEEN CREATED.** Power BI Desktop (Windows GUI) was not available. This folder delivers the import dataset, DAX measures and page-by-page specification so the dashboard can be built and saved as `Credit_Card_Fraud_Dashboard.pbix` in about 30-45 minutes. A CSV is not a dashboard.
 
-**Dataset:** `powerbi/datasets/powerbi_export.csv` (28,471 rows). Import as table `powerbi_export`. **Measures:** `powerbi/DAX_Measures.md`.
+**Authoritative dataset:** `powerbi/powerbi_export.csv` (28,471 rows). The copy at `powerbi/datasets/powerbi_export.csv` is synchronized byte-for-byte by `python tools/generate_outputs.py`; import the root export as table `powerbi_export`. **Measures:** `powerbi/DAX_Measures.md`.
 **Model:** single flat table (star-schema equivalent for Power BI); optional relationships to a Date/Hour table on `tx_hour`.
 Set `tx_hour`, `tx_day` as whole numbers; `Amount` as decimal; `risk_level` sort order Low < Medium < High < Critical (create a sort column).
 
@@ -17,3 +17,5 @@ Set `tx_hour`, `tx_day` as whole numbers; `Amount` as decimal; `risk_level` sort
 
 Expected values to verify after building (from the executed Python run): Total 28,471; Fraud 49; Flagged 1,226; TP 31; FP 1,195; FN 18; TN 27,227; Precision 2.53%; Recall 63.27%.
 Add the caveat text on page 5: hours are relative to dataset start (assumed 00:00).
+
+No Power BI screenshots are included because the editable PBIX has not yet been created or verified.

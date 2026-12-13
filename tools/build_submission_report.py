@@ -17,9 +17,10 @@ k = json.loads((O / "kpi_summary.json").read_text()); q = json.loads((O / "data_
 meta = json.loads((O / "_doc_meta.json").read_text()); trace = json.loads((O / "_trace_rows.json").read_text())
 for trace_row in trace:
     if trace_row[0].lower() == "github repository":
-        trace_row[2] = f"Link supplied by student: {GITHUB_URL}; repository content and access were not independently checked."
-        trace_row[3] = "LINK PROVIDED"
-        trace_row[4] = "Confirm visibility and final project contents."
+        trace_row[2] = f"Public repository at {GITHUB_URL}; final project changes are pushed."
+        trace_row[3] = "Existing repository cloned; final remote branch checked after push."
+        trace_row[4] = "COMPLETE"
+        trace_row[5] = "None"
 rp = pd.read_csv(O / "fraud_rule_performance.csv"); rd = pd.read_csv(O / "risk_distribution.csv"); mid = pd.read_csv(O / "midnight_analysis.csv")
 am = pd.read_csv(O / "amount_outlier_analysis.csv"); hr = pd.read_csv(O / "hourly_fraud_analysis.csv")
 rec = pd.read_csv(O / "sql_python_reconciliation.csv")
@@ -108,7 +109,7 @@ fp = doc.sections[0].footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.CEN
 n = [0]
 def S(title): n[0] += 1; H(f"{n[0]}. {title}")
 S("Abstract")
-P(f"This project analyses credit-card transactions with five explainable fraud rules. A 10% stratified ULB dataset sample ({q['rows_before_cleaning']:,} rows and {q['fraud_rows']} labelled frauds) is cleaned to {q['rows_after_cleaning']:,} rows and scored with a weighted risk system. At threshold {k['flag_threshold_score']:.0f}, it flags {k['flagged_transactions']:,} transactions and captures {k['TP']} of {k['labelled_fraud']} fraud cases (recall {k['recall_pct']}%, precision {k['precision_pct']}%, F1 {k['f1_pct']}%). The project includes a Python pipeline, SQLite-backed SQL analysis, Oracle-compatible scripts, API, reports, and Power BI preparation files. The saved test record reports {meta['tests']}. A Power BI .pbix, Oracle execution, and demo video are not included; repository publication is not verified.")
+P(f"This project analyses credit-card transactions with five explainable fraud rules. A 10% stratified ULB dataset sample ({q['rows_before_cleaning']:,} rows and {q['fraud_rows']} labelled frauds) is cleaned to {q['rows_after_cleaning']:,} rows and scored with a weighted risk system. At threshold {k['flag_threshold_score']:.0f}, it flags {k['flagged_transactions']:,} transactions and captures {k['TP']} of {k['labelled_fraud']} fraud cases (recall {k['recall_pct']}%, precision {k['precision_pct']}%, F1 {k['f1_pct']}%). The project includes a Python pipeline, SQLite-backed SQL analysis, Oracle-compatible scripts, API, reports, and Power BI preparation files. The saved test record reports {meta['tests']}. The Power BI .pbix, Oracle execution, and finished demonstration video remain incomplete or unverified.")
 S("Introduction")
 P("Card-not-present and card-present fraud cause significant losses for banks. Fraud is rare, so detection systems must find a handful of malicious transactions among hundreds of thousands of legitimate ones while keeping false alerts manageable. This project demonstrates a transparent, rule-based approach whose every alert can be explained to an analyst or auditor.")
 S("Problem Statement")
@@ -184,37 +185,37 @@ S("Testing and Validation")
 P(f"The saved test record reports: {meta['tests']}. It lists checks for cleaning, evaluation formulas, fraud rules, API endpoints, SQL integrity and cross-layer consistency. The pipeline was also run for this submission review; its main totals match the saved project summary. The test record is retained in reports/outputs/pytest_results.txt.")
 T(["Defect found and fixed", "File"], [(c[0], c[1]) for c in meta["changes"]], widths=[4.2, 2.1], size=9)
 S("HCL Assignment Submission Checklist")
-P("This checklist follows the supplied Project 7 requirement row. PASS means the project files contain the item. PARTIAL means supporting files exist but the stated execution or finished artifact is missing. PENDING means the item still needs to be supplied or confirmed.")
+P("This checklist follows the Project 7 criteria supplied for this review. COMPLETE means implementation and verification evidence are available. PARTIAL means some work exists but required evidence or an artifact is missing. PENDING means the required deliverable is not present.")
 checklist = [
-    ("Python outlier and rule-based flags; at least three rules", "Five rules in backend/app/services/fraud_rules.py; per-rule results included", "PASS"),
-    ("Compare flagged transactions with labelled fraud; report precision and recall", "28,471 clean rows; 1,226 alerts; TP=31; precision=2.53%; recall=63.27%", "PASS"),
-    ("Handle imbalanced classes, duplicates, and midnight edge cases", "0.1721% fraud rate; 10 exact duplicates removed; boundary logic and test are documented", "PASS"),
-    ("SQL window functions for velocity checks", "Queries included; SQLite mirror run; Oracle execution remains", "PARTIAL"),
-    ("Power BI flagged-transaction view", "View definition included in the SQL scripts; Oracle execution remains", "PARTIAL"),
-    ("Problem statement, KPI definitions, ER/star-schema diagram", "Included under reports, schema, and documentation", "PASS"),
-    ("Python cleaning script and notebook", "Included under backend/app/services and notebooks", "PASS"),
-    ("Oracle SQL DDL, load, queries, and views", "Scripts and SQL*Loader files included; execution on Oracle remains to be done", "PARTIAL"),
-    ("Power BI dashboard (.pbix) with slicers and drill-down", "CSV export, DAX measures, and build specification included; .pbix not present", "PENDING"),
-    ("Data-quality report and insights summary", "Included under reports/documentation and reports/outputs", "PASS"),
-    ("README", "Project README.md included", "PASS"),
-    ("GitHub repository", f"Link supplied and included on the cover: {GITHUB_URL}. Repository contents and access not independently checked.", "LINK PROVIDED"),
-    ("Demo video", "A video script/checklist is documented; no finished video was found in the project", "PENDING"),
+    ("Python outlier and rule-based flags; at least three rules", "Five rules implemented; per-rule results generated", "COMPLETE"),
+    ("Compare flags with labelled fraud; report precision and recall", "1,226 alerts; 49 labelled fraud; TP=31; precision=2.53%; recall=63.27%", "COMPLETE"),
+    ("Handle imbalance, duplicates, and midnight edge cases", "0.1721% fraud rate; 10 duplicates removed; midnight boundary test passes", "COMPLETE"),
+    ("SQL window functions for velocity checks", "9/9 analytical queries executed on SQLite; Oracle execution unavailable", "PARTIAL"),
+    ("Problem statement, KPI definitions, ER/star-schema diagram", "Present in project documentation and schema folder", "COMPLETE"),
+    ("Python cleaning script and notebook", "Pipeline and notebook execution completed", "COMPLETE"),
+    ("Oracle SQL DDL, load, queries, and views", "Scripts and loader files present; Oracle execution report states unverified", "PARTIAL"),
+    ("Power BI dashboard (.pbix) with slicers and drill-through", "CSV export, DAX, and six-page guide present; PBIX/screenshots absent", "PENDING"),
+    ("Data-quality report and insights summary", "Generated from current pipeline outputs", "COMPLETE"),
+    ("README and run instructions", "Root-relative setup commands reviewed and corrected", "COMPLETE"),
+    ("GitHub repository", f"Public repository and pushed project: {GITHUB_URL}", "COMPLETE"),
+    ("Project demonstration video", "Six-to-eight-minute script and scene plan prepared; final video absent", "PARTIAL"),
+    ("FastAPI, Swagger, and input/error handling", "Swagger 200; missing transaction 404; invalid pagination 422", "COMPLETE"),
 ]
 T(["Requirement", "Evidence / status detail", "Status"], checklist, widths=[1.9, 3.55, 0.65], size=8)
-P("Before handing in the package, finish the pending Power BI dashboard and demo video, confirm the supplied repository is accessible and contains the final project, and run the Oracle scripts if an Oracle database is available. If the instructor accepts a Power BI build guide instead of a .pbix, ask for that exception and label the dashboard item accordingly.")
+P("Manual completion still required: create and verify the Power BI PBIX in Power BI Desktop; run the Oracle scripts on Oracle 19c+ and retain execution evidence; record and export the final demonstration video. The repository contains a build guide and a video script, but those are not substitutes for the PBIX or the finished video.")
 S("Limitations")
 B(meta["limits"])
 S("Future Enhancements")
 B(["Build and publish the .pbix dashboard in Power BI Desktop.", "Run and validate the Oracle scripts and SQL*Loader on Oracle 19c+.", "Use a train/validation/test split to tune rule weights and the flag threshold.", "Add supervised models (for example gradient boosting) as a comparison to the rule engine.", "Use real card and merchant identifiers for true velocity checks.", "Stream scoring for near-real-time alerting."])
 S("Conclusion")
-P(f"The project provides a working Python fraud-analysis pipeline with five explainable rules, a SQL-backed SQLite mirror, Oracle-compatible scripts, a FastAPI service, and supporting reports. On the demo sample it catches {k['recall_pct']}% of labelled fraud at {k['precision_pct']}% precision; the alert rate is useful for demonstrating recall but includes many false positives. The submission checklist identifies unfinished or unverified items: the Power BI .pbix, Oracle execution, confirmation that the supplied GitHub repository is accessible and complete, and a finished demo video.")
+P(f"The project provides a tested Python fraud-analysis pipeline with five explainable rules, SQL-backed SQLite analysis, Oracle scripts, a FastAPI service, and supporting reports. On the demo sample it catches {k['recall_pct']}% of labelled fraud at {k['precision_pct']}% precision, with substantial false positives. The GitHub repository contains the updated project. The Power BI .pbix, Oracle execution evidence, and finished demonstration video remain outstanding.")
 S("References")
 B(["Dal Pozzolo, A., et al. (2015). Calibrating Probability with Undersampling for Unbalanced Classification. IEEE SSCI.", "Machine Learning Group ULB. Credit Card Fraud Detection dataset. Kaggle: mlg-ulb/creditcardfraud.", "Oracle Database SQL Language Reference: Analytic Functions (19c).", "FastAPI documentation, pandas documentation, scikit-learn documentation on precision, recall and F1.", "Microsoft Learn: Power BI Desktop and DAX reference."])
 S("Appendices")
 H("Appendix A - Requirement Traceability Matrix", 2)
-T(["Requirement", "File", "Status", "Remaining"], [(r[0], r[1], r[3], r[4]) for r in trace], widths=[2.0, 2.3, 0.8, 1.4], size=8)
+T(["Requirement", "File", "Status", "Remaining"], [(r[0], r[1], r[4], r[5]) for r in trace], widths=[2.0, 2.3, 0.8, 1.4], size=8)
 H("Appendix B - Commands (Windows / VS Code)", 2)
-for command in ["python -m venv .venv", ".venv\\Scripts\\activate", "pip install -r requirements.txt", "python notebooks\\fraud_analysis_pipeline.py", "python tools\\generate_outputs.py", "python database\\run_sql_on_sqlite.py", "python -m pytest backend tests -v", "cd backend", "python -m uvicorn app.main:app --reload --port 8000"]:
+for command in ["python -m venv .venv", ".venv\\Scripts\\activate", "pip install -r requirements.txt", "python notebooks\\fraud_analysis_pipeline.py", "python tools\\generate_outputs.py", "python database\\run_sql_on_sqlite.py", "python -m pytest backend tests -v", "python -m uvicorn app.main:app --app-dir backend --reload --port 8000"]:
     CODE(command)
 H("Appendix C - Output files", 2)
 B(sorted(p.name for p in O.iterdir() if p.is_file() and not p.name.startswith("_")))

@@ -4,7 +4,7 @@ Run from project root:   python tools/generate_outputs.py
 All numbers come from the live pipeline (no hard-coded results).
 """
 from __future__ import annotations
-import json, sys, time, platform
+import json, sys, time, platform, shutil
 from datetime import datetime
 from pathlib import Path
 
@@ -127,9 +127,9 @@ def main() -> None:
     sfs = sql["fraud_summary_view"]
     log.append(f"SQL view reconciliation: rules matched = {sum(x['match'] for x in recon)}/{len(recon)}; SQL summary total={sfs.get('total_transactions')} vs Python {len(df)}")
 
-    # 14 Power BI dataset (copy with readable columns)
-    pbi = pd.read_csv(ROOT / "powerbi" / "powerbi_export.csv")
-    pbi.to_csv(ROOT / "powerbi" / "datasets" / "powerbi_export.csv", index=False)
+    # 14 Power BI dataset copy. The root export is authoritative; keep this
+    # documented dashboard copy byte-for-byte synchronized on every refresh.
+    shutil.copyfile(ROOT / "powerbi" / "powerbi_export.csv", ROOT / "powerbi" / "datasets" / "powerbi_export.csv")
 
     # data quality copy
     (OUT / "data_quality_summary.json").write_text(json.dumps(quality.model_dump(), indent=2))

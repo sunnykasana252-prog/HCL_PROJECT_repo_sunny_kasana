@@ -1,22 +1,37 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\PC\OneDrive\Documents\ChatGPT\personal ai\HCL_PROJECT_repo_sunny_kasana\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\PC\OneDrive\Documents\ChatGPT\personal ai\HCL_PROJECT_repo_sunny_kasana
+plugins: anyio-4.16.0, platformdirs-4.14.10
+collecting ... collected 22 items
+
 backend/tests/test_api.py::test_health_and_core_endpoints PASSED         [  4%]
-backend/tests/test_api.py::test_csv_upload_and_invalid_upload_handling PASSED [  9%]
-backend/tests/test_api.py::test_sql_integrity_and_view_reconciliation PASSED [ 14%]
-backend/tests/test_cleaning.py::test_handles_missing_values_and_invalid_numeric PASSED [ 19%]
-backend/tests/test_cleaning.py::test_drops_exact_duplicate_rows PASSED   [ 23%]
-backend/tests/test_cleaning.py::test_removes_negative_amounts_and_retains_zero_amount PASSED [ 28%]
-backend/tests/test_cleaning.py::test_removes_invalid_fraud_labels_and_invalid_timestamps PASSED [ 33%]
-backend/tests/test_cleaning.py::test_rejects_missing_required_columns PASSED [ 38%]
-backend/tests/test_evaluation.py::test_confusion_matrix_and_metrics_formulas PASSED [ 42%]
-backend/tests/test_evaluation.py::test_handles_zero_fraud_dataset_gracefully PASSED [ 47%]
-backend/tests/test_fraud_rules.py::test_midnight_boundary_edge_cases PASSED [ 52%]
-backend/tests/test_fraud_rules.py::test_near_duplicate_detection_distinguished_from_exact_duplicates PASSED [ 57%]
-backend/tests/test_fraud_rules.py::test_high_value_transaction_rule PASSED [ 61%]
-backend/tests/test_fraud_rules.py::test_velocity_anomaly_rolling_window PASSED [ 66%]
-backend/tests/test_fraud_rules.py::test_statistical_outlier_rule_on_pca_features PASSED [ 71%]
-tests/test_consistency.py::test_sql_risk_bands_match_config PASSED       [ 76%]
-tests/test_consistency.py::test_sql_velocity_window_matches_config PASSED [ 80%]
-tests/test_consistency.py::test_sql_script_header_weights_match_config PASSED [ 85%]
+backend/tests/test_api.py::test_swagger_unknown_transaction_and_invalid_pagination PASSED [  9%]
+backend/tests/test_api.py::test_csv_upload_and_invalid_upload_handling PASSED [ 13%]
+backend/tests/test_api.py::test_sql_integrity_and_view_reconciliation PASSED [ 18%]
+backend/tests/test_cleaning.py::test_handles_missing_values_and_invalid_numeric PASSED [ 22%]
+backend/tests/test_cleaning.py::test_drops_exact_duplicate_rows PASSED   [ 27%]
+backend/tests/test_cleaning.py::test_removes_negative_amounts_and_retains_zero_amount PASSED [ 31%]
+backend/tests/test_cleaning.py::test_removes_invalid_fraud_labels_and_invalid_timestamps PASSED [ 36%]
+backend/tests/test_cleaning.py::test_rejects_missing_required_columns PASSED [ 40%]
+backend/tests/test_evaluation.py::test_confusion_matrix_and_metrics_formulas PASSED [ 45%]
+backend/tests/test_evaluation.py::test_handles_zero_fraud_dataset_gracefully PASSED [ 50%]
+backend/tests/test_fraud_rules.py::test_midnight_boundary_edge_cases PASSED [ 54%]
+backend/tests/test_fraud_rules.py::test_near_duplicate_detection_distinguished_from_exact_duplicates PASSED [ 59%]
+backend/tests/test_fraud_rules.py::test_high_value_transaction_rule PASSED [ 63%]
+backend/tests/test_fraud_rules.py::test_velocity_anomaly_rolling_window PASSED [ 68%]
+backend/tests/test_fraud_rules.py::test_statistical_outlier_rule_on_pca_features PASSED [ 72%]
+tests/test_consistency.py::test_sql_risk_bands_match_config PASSED       [ 77%]
+tests/test_consistency.py::test_sql_velocity_window_matches_config PASSED [ 81%]
+tests/test_consistency.py::test_sql_script_header_weights_match_config PASSED [ 86%]
 tests/test_consistency.py::test_f1_uses_unrounded_precision_recall PASSED [ 90%]
 tests/test_consistency.py::test_midnight_boundary_23_59_59_to_00_00_00 PASSED [ 95%]
 tests/test_consistency.py::test_generated_outputs_reconcile_if_present PASSED [100%]
-======================== 21 passed, 1 warning in 5.02s =========================
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\PC\OneDrive\Documents\ChatGPT\personal ai\HCL_PROJECT_repo_sunny_kasana\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 22 passed, 1 warning in 7.11s ========================

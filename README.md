@@ -2,6 +2,7 @@
 
 **HCL Career Training Program — B.Tech CSE (`CSE_36`) | Project No. 7 (Banking & Finance)**
 **Submitted by:** Sunny Kasana (Roll No.: `2500320101200`)
+**GitHub repository:** [HCL_PROJECT_repo_sunny_kasana](https://github.com/sunnykasana252-prog/HCL_PROJECT_repo_sunny_kasana)
 
 An end-to-end, explainable **Credit Card Transaction and Fraud Pattern Analysis System** built with **Python (Pandas, NumPy, Matplotlib, Seaborn, FastAPI, SQLAlchemy)**, **Oracle 19c+ SQL (with local SQLite mirror)**, **Jupyter Notebook**, **Pytest**, and **Power BI Desktop**.
 
@@ -20,7 +21,7 @@ An end-to-end, explainable **Credit Card Transaction and Fraud Pattern Analysis 
 - **Imbalance-Aware Evaluation (`evaluation.py`):** Computes TP, TN, FP, FN, Precision, Recall, F1-score, Specificity, Accuracy, and False Positive Rate dynamically.
 - **Oracle 19c+ Star Schema (`database/`):** 4 tables (`FACT_TRANSACTIONS`, `DIM_TIME`, `DIM_RISK_PROFILE`, `DIM_INGESTION_BATCH`), 7 analytical views, and window-function queries (`COUNT OVER RANGE`, `LAG`, `ROW_NUMBER`, `RANK`, `DENSE_RANK`).
 - **FastAPI Backend (`backend/app/main.py`):** REST API with Swagger UI at `/docs`, CSV upload, rule tuning, SQL analytics, and CSV exports.
-- **Power BI Ready (`powerbi/`):** Pre-enriched `powerbi_export.csv`, complete [DAX_Measures.md](powerbi/DAX_Measures.md), and 6-page dashboard build guide in [README_POWERBI.md](powerbi/README_POWERBI.md).
+- **Power BI preparation (`powerbi/`):** Pre-enriched `powerbi_export.csv`, DAX measures, and a 6-page build guide. The editable `.pbix` has not been created; see [POWER_BI_DOCUMENTATION.md](powerbi/POWER_BI_DOCUMENTATION.md).
 
 ---
 
@@ -31,14 +32,14 @@ An end-to-end, explainable **Credit Card Transaction and Fraud Pattern Analysis 
 - **Flagged Alerts (`risk_score >= 40`):** `1,226` (`4.31%`)
 - **Confusion Matrix:** `TP = 31` | `FP = 1,195` | `FN = 18` | `TN = 27,227`
 - **Precision:** `2.53%` (~`14.7x` lift over `0.1721%` base rate) | **Recall:** `63.27%` | **F1-Score:** `4.86%` (exact 62/1275; earlier 4.87% was a rounding bug, fixed) | **Specificity:** `95.80%`
-- **Tests:** `21 passed, 0 failed` via `python -m pytest backend tests -v` (15 original + 6 consistency tests)
+- **Tests:** `22 passed, 0 failed` in the current Windows validation run via `python -m pytest backend tests -v` (16 core + 6 cross-layer consistency tests)
 
 ---
 
 ## Repository Structure
 
 ```text
-HCl_project/
+.
 ├── backend/
 │   ├── app/
 │   │   ├── api/
@@ -134,15 +135,13 @@ python notebooks/fraud_analysis_pipeline.py
 
 ### 5. Start FastAPI Backend & Swagger UI
 ```powershell
-cd backend
-python -m uvicorn app.main:app --reload --port 8000
+python -m uvicorn app.main:app --app-dir backend --reload --port 8000
 ```
 Open **Swagger UI** at `http://localhost:8000/docs`.
 
 ### 6. Run Automated Tests
 ```powershell
-cd backend
-python -m pytest -v
+python -m pytest backend tests -v
 ```
 
 ### 7. Explore Jupyter Notebook
@@ -152,10 +151,10 @@ jupyter notebook notebooks/fraud_analysis.ipynb
 
 ---
 
-## Oracle SQL & Power BI Execution
+## Oracle SQL & Power BI Status
 
-- **Oracle 19c+ SQL:** Run `database/01_create_tables.sql` -> `02_constraints.sql` -> `03_insert_sample_data.sql` (or load `cleaned_transactions.csv`) -> `05_views.sql` -> `04_analysis_queries.sql` -> `06_validation.sql` in Oracle SQL Developer or SQL*Plus.
-- **Power BI Desktop:** Follow [powerbi/README_POWERBI.md](powerbi/README_POWERBI.md) to import `powerbi/powerbi_export.csv`, paste measures from [powerbi/DAX_Measures.md](powerbi/DAX_Measures.md), and build the 6-page `.pbix` dashboard.
+- **Oracle 19c+ SQL:** Scripts are included. Nine analytical statements were verified on the SQLite mirror; Oracle execution is unverified. See [ORACLE_SQL_EXECUTION_REPORT.md](database/ORACLE_SQL_EXECUTION_REPORT.md).
+- **Power BI Desktop:** The `.pbix` is not yet created. Import the authoritative `powerbi/powerbi_export.csv`, use [DAX_Measures.md](powerbi/DAX_Measures.md), and follow [POWER_BI_DOCUMENTATION.md](powerbi/POWER_BI_DOCUMENTATION.md) and [DASHBOARD_BUILD_SPEC.md](powerbi/dashboard/DASHBOARD_BUILD_SPEC.md). `powerbi/datasets/powerbi_export.csv` is a generated copy, not a separate source. No dashboard screenshots are included.
 - **Docker (Optional):** Copy `.env.example` to `.env` and run `docker compose up --build` (API exposed at `http://localhost:8000/docs`).
 
 ---
@@ -165,21 +164,24 @@ jupyter notebook notebooks/fraud_analysis.ipynb
 - [x] Authentic ULB dataset + reproducible 10% stratified demo sample (`prepare_dataset.py`)
 - [x] Python data cleaning pipeline + `cleaned_transactions.csv`, `data_quality_report.csv`, `data_quality_summary.json`
 - [x] 5 explainable fraud rules + composite risk scoring + confusion-matrix evaluation
-- [x] Oracle 19c+ star schema DDL, constraints, seed data, window-function queries, 7 views, and validation scripts
+- [x] Oracle 19c+ DDL, constraints, seed data, window-function queries, views, and validation scripts are included; Oracle execution remains unverified
 - [x] Local SQLite relational warehouse integration via SQLAlchemy
 - [x] Working FastAPI REST backend with Swagger UI (`/docs`)
 - [x] Executed Jupyter EDA notebook (`notebooks/fraud_analysis.ipynb`) + CLI script
 - [x] Power BI export CSV, DAX measures, and 6-page dashboard instructions
+- [ ] Editable Power BI `.pbix` dashboard and genuine dashboard screenshots
 - [x] ER diagram (`schema/er_diagram.png` & `er_diagram.md`)
-- [x] Complete 23-section project report, KPI definitions, data-quality report, insights summary, and testing report
-- [x] 15 passing Pytest unit, API, and SQL validation tests
-- [x] Demo video script & screenshots checklist ([docs/PROJECT_WORKFLOW.md](docs/PROJECT_WORKFLOW.md))
+- [x] Final Word report with 35 numbered main sections plus appendices, KPI definitions, data-quality report, insights summary, and testing report
+- [x] 22 passing Pytest tests in the current validation run
+- [x] Demo video narration and scene plan prepared ([docs/DEMO_VIDEO_SCENE_PLAN.md](docs/DEMO_VIDEO_SCENE_PLAN.md))
+- [ ] Final edited demonstration video
 
 
 ---
 
-## Final-submission notes (verified in this version)
+## Final-submission notes
 - Quick start (Windows/VS Code): see `reports/documentation/PROJECT_SETUP_GUIDE.md`.
 - All reports in `reports/outputs/`, charts in `reports/charts/`, documentation in `reports/documentation/`, requirement mapping in `reports/documentation/REQUIREMENT_TRACEABILITY_MATRIX.md`.
-- **Not done / not executed:** `.pbix` dashboard (spec in `powerbi/dashboard/DASHBOARD_BUILD_SPEC.md`); Oracle scripts (no Oracle instance; analytical queries verified on SQLite only).
+- **Not done / not executed:** `.pbix` dashboard; Oracle execution (nine analytical queries were run only on SQLite); final edited demonstration video. See the status reports linked above.
 - **Caveats:** only one rule (Statistical Outlier) is strongly informative; velocity/duplicate use a derived cohort because the dataset has no card ID; "midnight" is relative to an assumed 00:00 start.
+- **Power BI CSV copies:** `powerbi/powerbi_export.csv` is authoritative. `powerbi/datasets/powerbi_export.csv` is a byte-for-byte generated copy refreshed by `python tools/generate_outputs.py`.

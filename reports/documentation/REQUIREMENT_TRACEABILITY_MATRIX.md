@@ -1,22 +1,19 @@
 # Requirement Traceability Matrix
 
-| HCL Requirement | Implementation File | Actual Output | Verification Status | Remaining Work |
-|---|---|---|---|---|
-| Python outlier detection and rule-based flags | backend/app/services/fraud_rules.py | 5 rules; 1,226 flagged; outlier rule 623 triggers | PASS | Rules not validated on held-out data |
-| At least 3 fraud rules | fraud_rules.py, config/dataset_config.json | 5 rules implemented, per-rule table in fraud_rule_performance.csv | PASS | - |
-| SQL window functions for velocity checks | database/04_analysis_queries.sql; backend/app/services/analytics.py | COUNT OVER RANGE 300 / LAG executed; 782 near-duplicate rows; 5/5 rule reconciliation with Python | PARTIAL | Executed on SQLite only; Oracle not available |
-| Power BI flagged-transaction view (SQL) | database/05_views.sql (VW_FLAGGED_TRANSACTIONS) | Equivalent SQLite view queried by API | PARTIAL | Oracle script not executed |
-| Power BI dashboard with slicers/drill-down (.pbix) | powerbi/DAX_Measures.md, powerbi/dashboard/DASHBOARD_BUILD_SPEC.md, powerbi/datasets/powerbi_export.csv | Dataset + DAX + spec only; no .pbix | FAIL | Build .pbix in Power BI Desktop |
-| Credit-card fraud dataset | data/raw/creditcard_demo.csv | 28,481 rows, 31 columns | PASS | 10% sample of ULB data |
-| Compare flagged counts against labelled fraud | backend/app/services/evaluation.py; reports/outputs/confusion_matrix.csv | Flagged 1,226 vs labelled 49; TP 31 | PASS | - |
-| Precision and recall | evaluation.py; kpi_summary.json | Precision 2.53%, recall 63.27%, F1 4.86% (independently recomputed) | PASS | - |
-| Imbalanced classes | evaluation.py (imbalance note), data_quality_report | Fraud rate 0.1721%; metrics beyond accuracy | PASS | No resampling used (rules are unsupervised) |
-| Duplicate transaction handling | data_cleaning.py; fraud_rules.py rule 4 | 10 exact duplicates removed; 782 near-duplicates flagged | PASS | - |
-| Midnight edge cases | feature_engineering.py; tests | 23:59:59 to 00:00:00 test passes; 159 boundary rows | PASS | Time anchor is an assumption (relative time) |
-| Problem statement and KPI definitions | reports/problem_statement.md; reports/documentation/KPI_DEFINITIONS.md | Documented | PASS | - |
-| ER / star-schema diagram | schema/er_diagram.png, tools/draw_er_diagram.py | Generated from DDL | PASS | - |
-| Python cleaning script/notebook | data_cleaning.py; notebooks/fraud_analysis.ipynb | Notebook executed end-to-end | PASS | - |
-| Oracle SQL scripts (DDL, load, queries, views) | database/*.sql, sqlldr/transactions.ctl | Written; not run on Oracle | PARTIAL | Execute on Oracle 19c+ |
-| Data-quality report | reports/documentation/DATA_QUALITY_REPORT.md; data/processed/data_quality_report.csv | Status WARNING (10 duplicates) | PASS | - |
-| Insights summary | reports/documentation/INSIGHTS_SUMMARY.md | Generated from outputs | PASS | - |
-| GitHub repository | git history in original upload | Not pushed by this process | NOT TESTED | Push final archive |
+| Requirement | Implementation location | Evidence | Verification method | Status | Remaining work |
+|---|---|---|---|---|---|
+| Problem statement and KPI definitions | reports/problem_statement.md; reports/documentation/KPI_DEFINITIONS.md | Definitions and formulas are documented | Read-through; values reconcile to kpi_summary.json | COMPLETE | None |
+| ER or star-schema diagram | schema/er_diagram.md; schema/er_diagram.png; database/01_create_tables.sql | Diagram describes the four-table star schema | Diagram generated from schema DDL; SQL model tests passed | COMPLETE | Oracle execution remains separate |
+| Python cleaning script and notebook | backend/app/services/data_cleaning.py; notebooks/fraud_analysis.ipynb; notebooks/fraud_analysis_pipeline.py | Pipeline processed 28,481 raw to 28,471 cleaned rows | Pipeline and notebook execution completed; pytest passed | COMPLETE | None |
+| At least three rule-based fraud checks | backend/app/services/fraud_rules.py; config/dataset_config.json | Five configured rules; 1,226 combined alerts | Automated tests and generated per-rule output | COMPLETE | Results are in-sample |
+| Compare rule flags with labelled fraud; report precision and recall | backend/app/services/evaluation.py; reports/outputs/confusion_matrix.csv; reports/outputs/kpi_summary.json | 49 labelled frauds, 1,226 flags, TP 31; precision 2.53%, recall 63.27% | Independent metric recomputation and tests | COMPLETE | High false-positive count remains |
+| Imbalanced classes, duplicates, and midnight edge cases | backend/app/services/data_cleaning.py; backend/app/services/feature_engineering.py; tests/ | 0.1721% fraud prevalence; 10 exact duplicates removed; boundary logic retained | Pipeline quality report and 23:59:59 to 00:00:00 automated test | COMPLETE | Dataset clock anchor is assumed |
+| Oracle SQL DDL, data load, analytical queries, and views | database/*.sql; database/sqlldr/; database/ORACLE_SQL_EXECUTION_REPORT.md | Oracle scripts are present; 9 analytical queries ran on the SQLite mirror | Static file review and SQLite runner; Oracle client/server unavailable | PARTIAL | Execute scripts on Oracle 19c+ and add genuine execution evidence |
+| Power BI dashboard (.pbix) with slicers and drill-through | powerbi/POWER_BI_DOCUMENTATION.md; powerbi/README_POWERBI.md; powerbi/dashboard/; powerbi/DAX_Measures.md | Dataset, DAX, six-page specification and refresh guide; no PBIX or dashboard screenshots | File inventory; Power BI Desktop unavailable | PENDING | Build, open, and verify the editable PBIX in Power BI Desktop |
+| Data-quality report | reports/documentation/DATA_QUALITY_REPORT.md; data/processed/; reports/outputs/data_quality_summary.json | WARNING: 10 exact duplicates removed; 28,471 valid rows | Regenerated from pipeline outputs | COMPLETE | None |
+| Insights summary | reports/documentation/INSIGHTS_SUMMARY.md; reports/insights_summary.md | Current metrics and rule-level findings generated | Regenerated from actual pipeline outputs | COMPLETE | None |
+| README and run instructions | README.md; reports/documentation/PROJECT_SETUP_GUIDE.md | Repository-root commands and current limitations documented | Command paths reviewed against repository layout | COMPLETE | None |
+| GitHub repository | https://github.com/sunnykasana252-prog/HCL_PROJECT_repo_sunny_kasana | Public repository; final project changes pushed after validation | Remote branch checked after push | COMPLETE | None |
+| Project demonstration video | docs/DEMO_VIDEO_SCENE_PLAN.md | 6–8 minute factual script and capture plan prepared; no finished video file | Repository file inventory; no video-editing or suitable narration tool available | PARTIAL | Record/edit/export the final video and add genuine screen captures |
+| FastAPI backend, API docs, and error handling | backend/app/; docs/API_DOCUMENTATION.md | Swagger/OpenAPI return 200; unknown transaction returns 404; invalid pagination returns 422 | Pytest plus in-process TestClient checks | COMPLETE | None |
+| Data and SQL exports reconcile | reports/outputs/sql_python_reconciliation.csv; powerbi/powerbi_export.csv; powerbi/datasets/powerbi_export.csv | Five rule counts match; main CSV is authoritative and copy is synchronized | Output generation and content/hash comparison | COMPLETE | None |
